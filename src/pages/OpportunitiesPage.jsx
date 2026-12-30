@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import Card from '../components/Card.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import Filters from '../components/Filters.jsx'
@@ -7,24 +8,33 @@ import { OPPORTUNITIES } from '../data/opportunities.js'
 import { compareByDeadline, getToday, isExpired } from '../utils/dates.js'
 import { EMPTY_FILTERS, filterOpportunities } from '../utils/filters.js'
 
-function CardList({ opportunities, today }) {
+function CardList({ opportunities, today, onOpen }) {
   return (
     <ul className="card-list" role="list">
       {opportunities.map((opportunity) => (
         <li key={opportunity.id}>
-          <Card opportunity={opportunity} today={today} />
+          <Card opportunity={opportunity} today={today} onOpen={onOpen} />
         </li>
       ))}
     </ul>
   )
 }
 
-export default function OpportunitiesPage() {
-  const [search, setSearch] = useState('')
-  const [filters, setFilters] = useState(EMPTY_FILTERS)
+export default function OpportunitiesPage({ search, onSearchChange, filters, onFiltersChange, lastOpenedId, onOpen }) {
   const [isFiltersOpen, setIsFiltersOpen] = useState(false)
   const titleRef = useRef(null)
   const filterButtonRef = useRef(null)
+  const isFirstPage = useLocation().key === 'default'
+  const [returnToId] = useState(lastOpenedId)
+
+  /* Ao voltar de uma oportunidade: leva a pessoa para o mesmo cartão */
+  useEffect(() => {
+    if (isFirstPage && !returnToId) return
+    const lastOpened = document.getElementById(`details-${returnToId}`)
+    const target = lastOpened ?? titleRef.current
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: 'center' })
+  }, [isFirstPage, returnToId])
 
   const today = getToday()
   const active = OPPORTUNITIES.filter((o) => !isExpired(o, today)).sort(compareByDeadline)
@@ -39,18 +49,21 @@ export default function OpportunitiesPage() {
   }
 
   function clearAll() {
-    setSearch('')
-    setFilters(EMPTY_FILTERS)
+    onSearchChange('')
+    onFiltersChange(EMPTY_FILTERS)
     titleRef.current.focus()
   }
 
   return (
     <main className="container">
       <h1 ref={titleRef} tabIndex={-1}>Oportunidades para mulheres em STEM</h1>
-      <p className="description">[Descrição provisória]</p>
+      <p className="description">
+        [Texto provisório] Vagas, cursos, pesquisa e eventos reunidos em um só lugar, com os prazos mais próximos
+        primeiro.
+      </p>
 
       <div className="opportunities-layout">
-        <SearchField value={search} onChange={setSearch} />
+        <SearchField value={search} onChange={onSearchChange} />
 
         <button
           ref={filterButtonRef}
@@ -65,8 +78,8 @@ export default function OpportunitiesPage() {
         <Filters
           isOpen={isFiltersOpen}
           filters={filters}
-          onChange={setFilters}
-          onClear={() => setFilters(EMPTY_FILTERS)}
+          onChange={onFiltersChange}
+          onClear={() => onFiltersChange(EMPTY_FILTERS)}
           onShowResults={showResults}
           total={total}
         />
@@ -78,12 +91,12 @@ export default function OpportunitiesPage() {
           </p>
 
           {total === 0 && <EmptyState onClear={clearAll} />}
-          {matches.length > 0 && <CardList opportunities={matches} today={today} />}
+          {matches.length > 0 && <CardList opportunities={matches} today={today} onOpen={onOpen} />}
           {withoutStage.length > 0 && (
             <section className="without-stage" aria-labelledby="without-stage-title">
               <h2 id="without-stage-title">Momento de carreira não informado</h2>
               <p>O anúncio não deixa claro para quem é. Vale conferir.</p>
-              <CardList opportunities={withoutStage} today={today} />
+              <CardList opportunities={withoutStage} today={today} onOpen={onOpen} />
             </section>
           )}
         </div>

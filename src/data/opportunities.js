@@ -24,6 +24,7 @@
    amount        o valor, por exemplo 'R$ 800 por mês'
    requirement   requisito principal
    link          endereço oficial
+   verifiedAt    dia em que você conferiu o anúncio, 'AAAA-MM-DD'
    Se não souber um campo, apague a linha: o site escreve "Não informado".
    (areas e category são obrigatórios.)
    ============================================================ */

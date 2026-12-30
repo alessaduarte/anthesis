@@ -17,6 +17,11 @@ function toDayNumber(date) {
   return Date.UTC(year, month - 1, day) / 86400000
 }
 
+export function getNextDay(date) {
+  const next = new Date((toDayNumber(date) + 1) * 86400000)
+  return `${next.getUTCFullYear()}-${twoDigits(next.getUTCMonth() + 1)}-${twoDigits(next.getUTCDate())}`
+}
+
 /* Depois desta data, a oportunidade sai da lista */
 const getLastDate = (opportunity) => opportunity.deadline || opportunity.eventEnd
 

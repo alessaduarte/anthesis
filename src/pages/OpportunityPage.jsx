@@ -48,7 +48,7 @@ function OpportunityDetails({ opportunity, titleRef }) {
           </ExternalLink>
         )}
         {calendarUrl && (
-          <ExternalLink className="button button-outline" href={calendarUrl} icon={CalendarPlusIcon}>
+          <ExternalLink className="button" href={calendarUrl} icon={CalendarPlusIcon}>
             Salvar {deadline ? 'prazo' : 'evento'} no Google Agenda
           </ExternalLink>
         )}

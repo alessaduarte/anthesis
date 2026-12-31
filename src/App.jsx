@@ -11,22 +11,38 @@ export default function App() {
   /* Ficam aqui para não se perderem ao abrir uma oportunidade e voltar */
   const [search, setSearch] = useState('')
   const [filters, setFilters] = useState(EMPTY_FILTERS)
-  const [lastOpenedId, setLastOpenedId] = useState(null)
+  const [page, setPage] = useState(1)
+  const [lastOpenedLinkId, setLastOpenedLinkId] = useState(null)
+
+  /* Ao buscar, filtrar ou limpar, a lista volta para a página 1 */
+  function handleSearchChange(value) {
+    setSearch(value)
+    setPage(1)
+  }
+
+  function handleFiltersChange(value) {
+    setFilters(value)
+    setPage(1)
+  }
+
+  const forgetLastOpened = () => setLastOpenedLinkId(null)
 
   return (
     <HashRouter>
-      <Header onNavigate={() => setLastOpenedId(null)} />
+      <Header onNavigate={forgetLastOpened} />
       <Routes>
         <Route
           path="/"
           element={
             <OpportunitiesPage
               search={search}
-              onSearchChange={setSearch}
+              onSearchChange={handleSearchChange}
               filters={filters}
-              onFiltersChange={setFilters}
-              lastOpenedId={lastOpenedId}
-              onOpen={setLastOpenedId}
+              onFiltersChange={handleFiltersChange}
+              page={page}
+              onPageChange={setPage}
+              lastOpenedLinkId={lastOpenedLinkId}
+              onOpen={setLastOpenedLinkId}
             />
           }
         />
@@ -34,7 +50,7 @@ export default function App() {
         <Route path="/como-funciona" element={<HowItWorksPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <Footer />
+      <Footer onNavigate={forgetLastOpened} />
     </HashRouter>
   )
 }

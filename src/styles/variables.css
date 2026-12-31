@@ -6,14 +6,22 @@
 :root {
   /* Colors */
   --color-background: #ffffff;
-  --color-field: #f7f7f7;
   --color-text: #1e1e1e;
-  --color-text-muted: #666666;
   --color-button: #1e1e1e;
   --color-button-hover: #4a4a4a;
   --color-button-text: #ffffff;
   --color-text-secondary: #5c5c5c;
-  --color-border: rgba(30, 30, 30, 0.15);
+  --color-border: rgba(30, 30, 30, 0.12);
+  --color-field-border: #8a8a8a;
+  --color-link: #4b7a35;
+  --color-link-hover: #2f5120;
+  --color-selection: #c8dbbb;
+  --color-backdrop: rgba(30, 30, 30, 0.4);
+  --color-scrim: rgba(20, 24, 18, 0.82);
+  --color-scrim-soft: rgba(20, 24, 18, 0.62);
+  --color-scrim-blue: rgba(12, 20, 30, 0.78);
+  --color-scrim-blue-soft: rgba(12, 20, 30, 0.66);
+  --color-disabled: #a9a9a8;
   --color-checked: #4b7a35;
 
   /* Deadline tag: background and text */
@@ -37,10 +45,11 @@
   --font-size-card-title: 1.25rem;
   --font-size-xl: 1.375rem;
   --font-size-title: 2rem;
+  --font-size-hero: 2.375rem;
 
   --line-height-sm: 1.125rem;
   --line-height-md: 1.25rem;
-  --line-height-card-title: 1.5rem;
+  --line-height-card-title: 1.625rem;
 
   /* Spacing */
   --space-1: 4px;
@@ -49,21 +58,29 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+  --section-gap: 44px;
 
   /* Size and Radius */
-  --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --touch-height: 48px;
   --page-padding: 16px;
   --page-max-width: 1440px;
-  --sidebar-width: 297px;
+  --sidebar-width: 290px;
+  --logo-width: 138px;
+  --footer-logo-width: 170px;
+  --shadow-card: 0 8px 24px rgba(30, 30, 30, 0.16);
+  --shadow-tag: 0 2px 8px rgba(30, 30, 30, 0.12);
 }
 
 /* Desktop */
 @media (min-width: 960px) {
   :root {
     --font-size-title: 2.5rem;
-    --page-padding: 24px;
+    --font-size-hero: clamp(2.75rem, 4.7vw, 4.25rem);
+    --page-padding: 40px;
+    --section-gap: 72px;
+    --logo-width: 154px;
+    --footer-logo-width: 208px;
   }
 }

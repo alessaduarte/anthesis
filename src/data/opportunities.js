@@ -29,9 +29,6 @@
    (areas e category são obrigatórios.)
    ============================================================ */
 
-/* Cole aqui, entre as aspas, o link do Google Forms de sugestões */
-export const SUGGESTION_FORM_URL = '';
-
 export const AREAS = {
   science: 'Ciências',
   technology: 'Tecnologia',

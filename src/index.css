@@ -46,6 +46,10 @@ h1:focus-visible { outline: none; }
   cursor: pointer;
 }
 .button-outline { background: var(--color-background); color: var(--color-text); }
+/* Só em aparelhos com mouse: no celular, a cor ficaria presa depois do toque */
+@media (hover: hover) {
+  .button:not(.button-outline):hover { border-color: var(--color-button-hover); background: var(--color-button-hover); }
+}
 .text-button {
   min-height: var(--touch-height);
   padding: 0 var(--space-2);
@@ -92,6 +96,7 @@ main { padding-block: var(--space-6); }
   border-radius: var(--radius-md);
   background: var(--color-field);
 }
+.search-field input:focus-visible { outline: 2px solid var(--color-text-muted); outline-offset: -2px; }
 .search-field input::placeholder { color: var(--color-text-muted); opacity: 1; }
 
 /* ===== FILTERS ===== */
@@ -133,7 +138,7 @@ main { padding-block: var(--space-6); }
   gap: var(--space-4);
   height: 100%;
   padding: var(--space-4);
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
 .card-heading { display: grid; gap: var(--space-1); }
@@ -156,13 +161,13 @@ main { padding-block: var(--space-6); }
   line-height: var(--line-height-sm);
 }
 .tag-badge { background: var(--color-badge-background); color: var(--color-badge-text); }
-.tag-area { border-color: var(--color-border-subtle); background: var(--color-background); color: var(--color-text-secondary); }
+.tag-area { border-color: var(--color-border); background: var(--color-background); color: var(--color-text-secondary); }
 .tag-deadline { display: flex; gap: var(--space-2); align-items: center; align-self: flex-start; padding: var(--space-2) var(--space-3); }
 .tag-deadline svg { flex: none; }
 .tag-open { background: var(--color-open-background); color: var(--color-open-text); }
 .tag-soon { background: var(--color-soon-background); color: var(--color-soon-text); }
 .tag-urgent { background: var(--color-urgent-background); color: var(--color-urgent-text); }
-.tag-neutral { border-color: var(--color-border-subtle); background: var(--color-neutral-background); color: var(--color-text-secondary); }
+.tag-neutral { background: var(--color-neutral-background); color: var(--color-text-secondary); }
 
 /* ===== OPPORTUNITY PAGE ===== */
 .tags {

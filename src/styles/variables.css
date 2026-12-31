@@ -9,11 +9,11 @@
   --color-field: #f7f7f7;
   --color-text: #1e1e1e;
   --color-text-muted: #666666;
-  --color-border: #8a8a8a;
   --color-button: #1e1e1e;
+  --color-button-hover: #4a4a4a;
   --color-button-text: #ffffff;
   --color-text-secondary: #5c5c5c;
-  --color-border-subtle: rgba(30, 30, 30, 0.15);
+  --color-border: rgba(30, 30, 30, 0.15);
   --color-checked: #4b7a35;
 
   /* Deadline tag: background and text */

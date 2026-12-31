@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../assets/Anthesis Logo.svg'
+import logo from '../assets/anthesis-logo.png'
 import { portfolio, techSisters } from '../links.js'
 
 /* Sem endereço em links.js, mostra só o texto */

@@ -1,14 +1,13 @@
 import { ListIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import logo from '../assets/Anthesis Logo.svg'
+import { Link, NavLink } from 'react-router-dom'
+import logo from '../assets/anthesis-logo.png'
 import { useMediaQuery } from '../utils/useMediaQuery.js'
 import SuggestButton from './SuggestButton.jsx'
 
 export default function Header({ onNavigate }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
-  const isHome = useLocation().pathname === '/'
 
   /* A partir de 768px o menu fica sempre à vista, sem abrir e fechar (index.css) */
   const isWide = useMediaQuery('(min-width: 768px)')
@@ -43,7 +42,7 @@ export default function Header({ onNavigate }) {
 
   return (
     <>
-      <header className={isHome ? 'header' : 'header has-border'} onBlur={handleBlur}>
+      <header className="header" onBlur={handleBlur}>
         <div className="container header-content">
           <Link className="header-logo" to="/" onClick={handleNavigate}>
             <img src={logo} alt="Anthesis" width="411" height="104" />

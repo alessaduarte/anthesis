@@ -50,6 +50,7 @@ h1:focus-visible { outline: none; }
 /* Só em aparelhos com mouse: no celular, a cor ficaria presa depois do toque */
 @media (hover: hover) {
   .button-primary:hover { border-color: var(--color-button-hover); background: var(--color-button-hover); }
+  .button:not(.button-primary):hover { background: var(--color-button-secondary-hover); }
 }
 .text-button {
   min-height: var(--touch-height);
@@ -63,7 +64,6 @@ h1:focus-visible { outline: none; }
 
 /* ===== HEADER AND FOOTER ===== */
 .header { position: relative; z-index: 2; background: var(--color-background); }
-.header.has-border { border-bottom: 1px solid var(--color-border); }
 .footer { padding-block: var(--space-6) var(--space-5); border-top: 1px solid var(--color-border); }
 .footer-content { display: grid; gap: 20px var(--space-6); }
 .footer-about img { display: block; width: var(--footer-logo-width); height: auto; }
@@ -151,7 +151,7 @@ main { padding-block: var(--space-6); }
 
 /* ===== HERO ===== */
 .hero { padding-top: 20px; }
-.hero h1 { font-size: var(--font-size-hero); font-weight: 400; line-height: 1.12; letter-spacing: -0.03em; }
+.hero h1, .how-intro h1 { font-size: var(--font-size-hero); font-weight: 400; line-height: 1.12; letter-spacing: -0.03em; }
 .hero-text p { max-width: 480px; margin: var(--space-3) 0 20px; color: var(--color-text-secondary); }
 .hero-media { display: grid; place-items: center; position: relative; padding: var(--space-6) var(--space-4); }
 .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--radius-lg); object-fit: cover; }
@@ -243,6 +243,9 @@ main { padding-block: var(--space-6); }
 .suggest-text h2 { font-size: 1.625rem; font-weight: 400; line-height: 2rem; letter-spacing: -0.02em; }
 .suggest-text p { margin: var(--space-3) 0 var(--space-4); }
 .suggest-text .button { border-color: var(--color-background); }
+@media (hover: hover) {
+  .suggest-text .button:hover { border-color: var(--color-button-secondary-hover); }
+}
 /* O contorno fica dentro do botão branco: por fora, sumiria na foto escura */
 .suggest-text .button:focus-visible { outline-offset: -6px; }
 .suggest-steps {
@@ -349,39 +352,42 @@ main { padding-block: var(--space-6); }
 .tag-neutral { background: var(--color-neutral-background); color: var(--color-text-secondary); }
 
 /* ===== OPPORTUNITY PAGE ===== */
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  align-items: center;
-  margin-bottom: var(--space-1);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
+.opportunity-page { padding-block: var(--space-4) var(--section-gap); }
+.opportunity-page h1 { font-weight: 400; line-height: 2.375rem; letter-spacing: -0.025em; text-wrap: balance; }
+.opportunity { display: grid; gap: var(--space-6); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: 20px; }
+.tags .tag { padding: var(--space-2) var(--space-3); }
+.category, .organization { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.category { margin-bottom: var(--space-1); }
+.organization { margin-top: var(--space-2); }
+.summary { max-width: 540px; margin-top: var(--space-4); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+/* A foto cresce junto com o cartão dos detalhes */
+.opportunity-media { padding-block: 40px; }
+.details {
+  display: grid;
+  gap: var(--space-4);
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
 }
-.badge { padding: 2px var(--space-2); border: 1px solid var(--color-text); border-radius: var(--radius-md); color: var(--color-text); }
-.organization { margin-top: var(--space-1); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
-.deadline { margin-top: var(--space-2); font-size: var(--font-size-lg); font-weight: 500; }
-.opportunity-page { max-width: 800px; }
-.back-link { display: inline-flex; gap: var(--space-2); align-items: center; min-height: var(--touch-height); margin-bottom: var(--space-3); color: var(--color-link); text-decoration: none; }
-.back-link:hover { color: var(--color-link-hover); }
-.summary { margin-top: var(--space-4); }
-.details { margin: var(--space-5) 0; }
-.details div { padding: var(--space-3) 0; border-top: 1px solid var(--color-border); }
-.details dt { font-weight: 500; }
-.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.verified { margin-top: var(--space-4); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
-@media (min-width: 600px) {
-  .details div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-4); }
-}
+.details dt { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.details ul { display: grid; gap: 6px; padding-left: 20px; text-wrap: pretty; }
 @media (max-width: 599px) {
   .actions .button { width: 100%; }
 }
 
 /* ===== HOW IT WORKS PAGE ===== */
-.text-page { max-width: 680px; }
-.text-page h2 { margin: var(--space-6) 0 var(--space-2); }
-.text-page ul { display: grid; gap: var(--space-2); padding-left: 20px; }
-.text-page .button { margin-top: var(--space-4); }
+.how-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 18px var(--section-gap); }
+.how-page .suggest-card { margin-top: 0; }
+.how-intro { display: grid; gap: 20px; }
+.how-intro h2 { font-weight: 400; line-height: 1.75rem; }
+.how-intro p { max-width: 600px; margin-top: var(--space-3); color: var(--color-text-secondary); }
+.how-cards { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
 
 /* ===== NENHUM RESULTADO ===== */
 .empty-state { margin-top: var(--space-3); padding: var(--space-5) var(--space-4); border: 1px dashed var(--color-border); border-radius: var(--radius-lg); }
@@ -391,6 +397,15 @@ main { padding-block: var(--space-6); }
 @media (min-width: 960px) {
   .hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: center; padding-top: 0; }
   .hero-text p { margin: 20px 0 28px; font-size: var(--font-size-lg); }
+  .opportunity-page { padding-top: 0; }
+  .opportunity-page h1 { font-size: 2.75rem; line-height: 3.125rem; }
+  .opportunity { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: center; }
+  .opportunity-text { padding-right: var(--space-6); }
+  .category, .organization { font-size: var(--font-size-md); }
+  .opportunity-page .summary { margin-top: 20px; font-size: var(--font-size-lg); line-height: 1.75rem; }
+  .actions { margin-top: 28px; }
+  .opportunity-media { align-self: stretch; min-height: 560px; }
+  .details { padding: 28px; }
   .footer { padding-top: 40px; }
   .footer-content { grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: 28px; }
   .footer-nav { column-gap: var(--space-6); }
@@ -413,6 +428,12 @@ main { padding-block: var(--space-6); }
   .bento-panel { padding: var(--space-4) 26px; }
   .bento-panel strong { padding-block: 7px; }
   .bento-panel span { min-height: 34px; }
+  .how-page { gap: 48px; padding-top: 40px; }
+  .how-intro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: end; }
+  .how-intro h2 { font-size: 1.625rem; line-height: 2rem; }
+  .how-intro p { font-size: var(--font-size-lg); line-height: 1.75rem; }
+  .how-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .how-cards .bento-item { min-height: 300px; }
   .opportunities-layout {
     display: grid;
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);

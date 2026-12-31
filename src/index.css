@@ -377,6 +377,7 @@ main { padding-block: var(--space-6); }
 }
 .details dt { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 .details ul { display: grid; gap: 6px; padding-left: 20px; text-wrap: pretty; }
+.details-note { margin-top: var(--space-2); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
 @media (max-width: 599px) {
   .actions .button { width: 100%; }
 }
@@ -388,6 +389,38 @@ main { padding-block: var(--space-6); }
 .how-intro h2 { font-weight: 400; line-height: 1.75rem; }
 .how-intro p { max-width: 600px; margin-top: var(--space-3); color: var(--color-text-secondary); }
 .how-cards { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
+
+/* ===== PITCH PAGE ===== */
+/* A abertura usa as classes de "Como funciona" (how-page e how-intro) */
+.pitch-grid { display: grid; gap: var(--space-4); }
+.pitch-video {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-background);
+  color: var(--color-text-secondary);
+}
+.pitch-link { display: flex; align-items: center; justify-self: start; min-height: var(--touch-height); margin-top: calc(-1 * var(--space-2)); color: var(--color-link); }
+.pitch-link:hover { color: var(--color-link-hover); }
+/* Borda, fundo e cantos vêm de .card. O margin-top empurra os textos para baixo. */
+.pitch-idea { padding: var(--space-5); }
+.pitch-idea-text { display: grid; gap: var(--space-3); margin-top: auto; }
+/* Mesmo formato do card de sugestão (suggest-card), com outra foto e outro degradê */
+.pitch-visual::after { background: linear-gradient(to bottom, var(--color-scrim-pitch) 60%, transparent); }
+.pitch-visual .suggest-text p { margin: var(--space-4) 0 0; }
+.pitch-visual h3 { margin: 0; font-size: var(--font-size-md); font-weight: 500; }
+.pitch-visual ul { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
+.color-swatch { flex: none; width: 32px; height: 32px; border-radius: var(--radius-md); forced-color-adjust: none; }
+/* Coluna estreita: texto menor, para o cartão não passar da altura do vídeo */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .pitch-idea { gap: var(--space-3); }
+  .pitch-idea .card-title { font-size: var(--font-size-lg); line-height: var(--line-height-md); }
+  .pitch-idea-text { gap: var(--space-2); font-size: var(--font-size-sm); line-height: var(--line-height-md); }
+}
+.pitch-code { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; }
 
 /* ===== NENHUM RESULTADO ===== */
 .empty-state { margin-top: var(--space-3); padding: var(--space-5) var(--space-4); border: 1px dashed var(--color-border); border-radius: var(--radius-lg); }
@@ -434,6 +467,10 @@ main { padding-block: var(--space-6); }
   .how-intro p { font-size: var(--font-size-lg); line-height: 1.75rem; }
   .how-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
   .how-cards .bento-item { min-height: 300px; }
+  .pitch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pitch-video, .pitch-link { grid-column: 1 / span 2; }
+  .pitch-idea { grid-column: 3; grid-row: 1; }
+  .pitch-visual::after { background: linear-gradient(to right, var(--color-scrim-pitch) 520px, transparent 960px); }
   .opportunities-layout {
     display: grid;
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);

@@ -5,6 +5,7 @@ import Header from './components/Header.jsx'
 import HowItWorksPage from './pages/HowItWorksPage.jsx'
 import OpportunitiesPage from './pages/OpportunitiesPage.jsx'
 import OpportunityPage from './pages/OpportunityPage.jsx'
+import PitchPage from './pages/PitchPage.jsx'
 import { EMPTY_FILTERS } from './utils/filters.js'
 
 export default function App() {
@@ -48,6 +49,7 @@ export default function App() {
         />
         <Route path="/oportunidade/:id" element={<OpportunityPage />} />
         <Route path="/como-funciona" element={<HowItWorksPage />} />
+        <Route path="/pitch" element={<PitchPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer onNavigate={forgetLastOpened} />

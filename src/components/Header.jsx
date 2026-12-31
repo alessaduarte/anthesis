@@ -64,6 +64,7 @@ export default function Header({ onNavigate }) {
             <nav className="nav" aria-label="Principal">
               <NavLink to="/" end onClick={handleNavigate}>Oportunidades</NavLink>
               <NavLink to="/como-funciona" onClick={handleNavigate}>Como funciona</NavLink>
+              <NavLink to="/pitch" onClick={handleNavigate}>Pitch</NavLink>
             </nav>
             <SuggestButton onClick={closeMenu} />
           </div>

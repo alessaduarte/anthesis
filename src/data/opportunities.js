@@ -31,7 +31,7 @@
    ============================================================ */
 
 export const AREAS = {
-  science: 'Ciências',
+  science: 'Ciência',
   technology: 'Tecnologia',
   engineering: 'Engenharia',
   math: 'Matemática'
@@ -69,16 +69,33 @@ export const OPPORTUNITIES = [
     link: 'https://sbm.org.br/cronograma-de-eventos-sbm/'
   },
   {
-    id: 'itau-software',
-    title: 'Especialista em Engenharia de Software I',
+    id: 'itau-frontend',
+    title: 'Engenharia de Software Sênior Frontend',
     organization: 'Itaú',
-    summary: 'Área de bancos clientes, riscos, contas e core banking. Código da vaga: 838434.',
-    keywords: 'programação banco finanças',
+    summary: 'Desenvolvimento e evolução de aplicações frontend, com microfrontends, Design System e ferramentas de inteligência artificial.',
+    keywords: 'programação javascript react angular ia banco finanças',
     areas: ['technology'],
     category: 'job',
-    careerStages: null,
-    badge: 'Para mulheres',
-    amountLabel: 'Salário'
+    careerStages: ['senior'],
+    badge: 'Para mulheres e pessoas pretas e pardas',
+    deadline: '2027-02-21',
+    location: 'Híbrido, São Paulo/SP',
+    amountLabel: 'Salário',
+    requirement: ['JavaScript, HTML e CSS',
+      'Experiência com Angular ou React',
+      'Testes unitários com Jest',
+      'Testes E2E com Playwright ou Cypress',
+      'Arquitetura de microfrontends',
+      'Composição e gestão de microfrontends, como Web Components ou Module Federation',
+      'Uso de Design Systems e componentes padronizados',
+      'Tagueamento para acompanhar eventos',
+      'Observabilidade e monitoramento, como Datadog ou FullStory',
+      'Uso de MCPs, com integrações como a do Figma',
+      'Uso e criação de Skills para ganhar produtividade',
+      'Fluxos de desenvolvimento com inteligência artificial',
+      'Ferramentas de IA no ciclo de desenvolvimento de software'
+    ],
+    link: 'https://vemproitau.gupy.io/jobs/12789387?jobBoardSource=gupy_public_page'
   },
   {
     id: 'wisewomencode',
@@ -95,7 +112,14 @@ export const OPPORTUNITIES = [
     eventEnd: '2027-02-17',
     location: 'Presencial, São Paulo/SP',
     amountLabel: 'Custo',
-    requirement: 'Noções de engenharia ou análise de dados',
+    requirement: [
+      'Ser mulher ou pessoa não binária',
+      'Noções de engenharia ou análise de dados',
+      'Morar em São Paulo ou perto',
+      'Interesse por tecnologia e disposição para aprender',
+      'Ser estudante da área, estar em transição recente ou voltando de uma pausa na carreira',
+      'Enviar currículo e carta de apresentação de uma página'
+    ],
     link: 'https://wise.jobs/job/wisewomencode-sao-paulo-in-sao-paulo-jid-4536'
   },
   {
@@ -110,7 +134,17 @@ export const OPPORTUNITIES = [
     deadline: '2027-01-05',
     location: 'Híbrido, São Paulo/SP',
     amountLabel: 'Salário',
-    requirement: 'Graduação concluída entre dez/2019 e dez/2024',
+    requirement: [
+      'Graduação concluída entre dez/2019 e dez/2024',
+      'Formação em exatas, com prioridade para Tecnologia, Dados e Engenharia',
+      'Experiência profissional anterior, de preferência em Tecnologia, Dados ou Engenharia',
+      'Trabalho em São Paulo/SP, com 3 dias presenciais e 2 remotos',
+      'Disponibilidade para começar em abr/2027',
+      'Prática com Python, SQL e análise de dados',
+      'Lógica, resolução de problemas e pensamento analítico',
+      'Aplicação de tecnologia a desafios reais de negócio',
+      'Ciclos de desenvolvimento e construção de soluções digitais'
+    ],
     link: 'https://traineepagbank.com.br/'
   },
   {
@@ -118,7 +152,7 @@ export const OPPORTUNITIES = [
     title: 'Imersão Científica 2027 do Programa Futuras Cientistas',
     organization: 'CETENE',
     summary: 'Participação em projetos de pesquisa em ciência, tecnologia, engenharia e matemática.',
-    keywords: 'laboratório escola pública',
+    keywords: 'laboratório escola pública ciências',
     areas: ['science', 'technology', 'engineering', 'math'],
     category: 'course',
     careerStages: ['student', 'research'],
@@ -135,16 +169,24 @@ export const OPPORTUNITIES = [
     title: 'Chamada CNPq/MCTI nº 36/2026: apoio a cursos de curta duração em biodiversidade',
     organization: 'CNPq e MCTI',
     summary: 'Apoia a realização de cursos em nível de pós-graduação, com professores ou pesquisadores do Brasil e da França.',
-    keywords: 'biologia ecologia amazônia edital',
+    keywords: 'biologia ecologia amazônia edital ciências',
     areas: ['science'],
     category: 'graduate',
     careerStages: ['research'],
     deadline: '2027-02-12',
     location: 'Cursos presenciais ou híbridos',
     amountLabel: 'Financiamento',
-    amount: 'Para quem vai organizar um curso, não para quem quer fazer um',
-    requirement: 'Parceria com uma instituição francesa',
-    link: 'https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-36-2026/Retificao1Chamada36_2026_CFBBA.pdf'
+    amount: 'Até R$ 200 mil por proposta, para quem vai organizar um curso',
+    requirement: [
+      'Ser professora ou pesquisadora brasileira, nata ou naturalizada',
+      'Currículo Lattes atualizado',
+      'Coordenar o curso proposto',
+      'Vínculo formal com instituição de ensino ou pesquisa do AP, AM, PA ou RR, cadastrada no CNPq',
+      'Parceria com pelo menos uma instituição francesa que participe do curso',
+      'Não ter inadimplência com o CNPq ou a Administração Pública Federal',
+      'Apresentar uma única proposta, em uma das cinco linhas temáticas'
+    ],
+    link: 'https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-36-2026'
   },
   {
     id: 'mulheres-da-energia',
@@ -174,7 +216,7 @@ export const OPPORTUNITIES = [
     deadline: '2027-01-18',
     location: '100% a distância, com aulas ao vivo',
     amountLabel: 'Custo',
-    amount: 'Gratuita',
+    amount: 'Inscrição gratuita',
     requirement: 'Graduação em qualquer área',
     link: 'https://ps.ifgoiano.edu.br/edital/visualizar/729/'
   },
@@ -204,7 +246,25 @@ export const OPPORTUNITIES = [
     category: 'graduate',
     careerStages: ['research'],
     deadline: '2027-01-07',
+    location: 'João Pessoa/PB',
     amountLabel: 'Bolsa',
     link: 'https://www.ufpb.br/oportunidades/ufpb-abre-selecao-para-mestrado-e-doutorado-em-engenharia-mecanica/'
+  },
+  {
+    id: 'it-for-girls',
+    title: 'IT For Girls 2027',
+    organization: 'NTT DATA e WoMakersCode',
+    summary: 'Programa com formação técnica, certificações e desenvolvimento profissional em tecnologia. A edição de 2027 terá uma maratona de lives. Por enquanto, a página recebe pré-inscrições.',
+    keywords: 'curso mentoria certificação bolsa lives womakerscode',
+    areas: ['technology'],
+    category: 'course',
+    careerStages: ['student', 'transition'],
+    badge: 'Para mulheres',
+    eventStart: '2027-02-22',
+    eventEnd: '2027-02-25',
+    location: 'Online, com lives',
+    amountLabel: 'Custo',
+    amount: 'Gratuito',
+    link: 'https://lp.maismulheres.tech/it-for-girls'
   }
 ];

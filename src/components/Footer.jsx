@@ -28,6 +28,7 @@ export default function Footer({ onNavigate }) {
         <nav className="footer-nav" aria-label="Rodapé">
           <Link to="/" onClick={onNavigate}>Oportunidades</Link>
           <Link to="/como-funciona" onClick={onNavigate}>Como funciona</Link>
+          <Link to="/pitch" onClick={onNavigate}>Pitch</Link>
         </nav>
         <p className="footer-credits">
           Fotos do Unsplash: Sydney Moore, David Clode, Gu Dongzhou, Patrick Shaun, Daniel Cosmo e Elijah Hail.

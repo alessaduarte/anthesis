@@ -26,17 +26,12 @@ function matchesSearch(o, terms) {
 }
 
 /* No mesmo grupo vale "ou"; entre grupos vale "e".
-   Com filtro de momento, as que não informam o momento voltam separadas. */
+   Com filtro de momento, saem as que não informam o momento. */
 export function filterOpportunities(opportunities, search, filters) {
   const terms = getWords(search)
-  const list = opportunities
+  return opportunities
     .filter((o) => matchesSearch(o, terms))
     .filter((o) => !filters.areas.length || o.areas.some((area) => filters.areas.includes(area)))
     .filter((o) => !filters.categories.length || filters.categories.includes(o.category))
-
-  if (!filters.careerStages.length) return { matches: list, withoutStage: [] }
-  return {
-    matches: list.filter((o) => o.careerStages?.some((stage) => filters.careerStages.includes(stage))),
-    withoutStage: list.filter((o) => !o.careerStages),
-  }
+    .filter((o) => !filters.careerStages.length || o.careerStages?.some((stage) => filters.careerStages.includes(stage)))
 }

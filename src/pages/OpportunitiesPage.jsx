@@ -38,8 +38,8 @@ export default function OpportunitiesPage({ search, onSearchChange, filters, onF
 
   const today = getToday()
   const active = OPPORTUNITIES.filter((o) => !isExpired(o, today)).sort(compareByDeadline)
-  const { matches, withoutStage } = filterOpportunities(active, search, filters)
-  const total = matches.length + withoutStage.length
+  const matches = filterOpportunities(active, search, filters)
+  const total = matches.length
   const selectedCount = filters.areas.length + filters.categories.length + filters.careerStages.length
 
   /* Fecha o painel e leva a pessoa (e o foco do teclado) de volta para a lista */
@@ -58,7 +58,7 @@ export default function OpportunitiesPage({ search, onSearchChange, filters, onF
     <main className="container">
       <h1 ref={titleRef} tabIndex={-1}>Oportunidades para mulheres em STEM</h1>
       <p className="description">
-        [Texto provisório] Vagas, cursos, pesquisa e eventos reunidos em um só lugar, com os prazos mais próximos
+        Vagas, cursos, pesquisa e eventos reunidos em um só lugar, com os prazos mais próximos
         primeiro.
       </p>
 
@@ -86,19 +86,11 @@ export default function OpportunitiesPage({ search, onSearchChange, filters, onF
 
         <div className="results">
           <p role="status">
-            {matches.length} {matches.length === 1 ? 'oportunidade' : 'oportunidades'}
-            {withoutStage.length > 0 && `, mais ${withoutStage.length} sem momento de carreira informado`}
+            {total} {total === 1 ? 'oportunidade' : 'oportunidades'}
           </p>
 
           {total === 0 && <EmptyState onClear={clearAll} />}
-          {matches.length > 0 && <CardList opportunities={matches} today={today} onOpen={onOpen} />}
-          {withoutStage.length > 0 && (
-            <section className="without-stage" aria-labelledby="without-stage-title">
-              <h2 id="without-stage-title">Momento de carreira não informado</h2>
-              <p>O anúncio não deixa claro para quem é. Vale conferir.</p>
-              <CardList opportunities={withoutStage} today={today} onOpen={onOpen} />
-            </section>
-          )}
+          {total > 0 && <CardList opportunities={matches} today={today} onOpen={onOpen} />}
         </div>
       </div>
     </main>

@@ -42,20 +42,18 @@ export function formatEventDate({ eventStart, eventEnd }) {
   return `${formatDate(eventStart)} a ${formatDate(eventEnd)}`
 }
 
-/* A urgência aparece escrita, e não só em cor */
-export function formatDeadline(opportunity, today) {
-  const { deadline, eventStart } = opportunity
+/* Texto do prazo e o tom, que define a cor da etiqueta (.tag-... no index.css).
+   A urgência aparece escrita, e não só em cor. */
+export function getDeadlineStatus({ deadline, eventStart }, today) {
   if (!deadline) {
-    return eventStart
-      ? `Evento: ${formatEventDate(opportunity)}. Prazo de inscrição não informado`
-      : 'Prazo de inscrição não informado'
+    return { tone: 'neutral', text: eventStart ? `Evento em ${formatDate(eventStart)}` : 'Prazo não informado' }
   }
+  const date = formatDate(deadline)
   const days = toDayNumber(deadline) - toDayNumber(today)
-  if (days < 0) return `Inscrições encerradas em ${formatDate(deadline)}`
 
-  let remaining = `faltam ${days} dias`
-  if (days <= 7) remaining = `últimos ${days} dias`
-  if (days === 1) remaining = 'encerra amanhã'
-  if (days === 0) remaining = 'encerra hoje'
-  return `Até ${formatDate(deadline)}, ${remaining}`
+  if (days < 0) return { tone: 'neutral', text: `Inscrições encerradas em ${date}` }
+  if (days === 0) return { tone: 'urgent', text: `Encerra hoje, ${date}` }
+  if (days === 1) return { tone: 'urgent', text: `Encerra amanhã, ${date}` }
+  if (days <= 15) return { tone: days <= 7 ? 'urgent' : 'soon', text: `Até ${date}, faltam ${days} dias` }
+  return { tone: 'open', text: `Inscrições até ${date}` }
 }

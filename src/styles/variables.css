@@ -1,3 +1,8 @@
+/* Fonte do site. Para trocar: instale outro pacote @fontsource, mude o nome
+   nestas duas linhas e em --font-family, logo abaixo. */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+
 :root {
   /* Colors */
   --color-background: #ffffff;
@@ -7,14 +12,35 @@
   --color-border: #8a8a8a;
   --color-button: #1e1e1e;
   --color-button-text: #ffffff;
+  --color-text-secondary: #5c5c5c;
+  --color-border-subtle: rgba(30, 30, 30, 0.15);
+  --color-checked: #4b7a35;
+
+  /* Deadline tag: background and text */
+  --color-open-background: #e1f5f8;
+  --color-open-text: #164650;
+  --color-soon-background: #fdf0d9;
+  --color-soon-text: #6b4300;
+  --color-urgent-background: #f8d0d0;
+  --color-urgent-text: #8f1329;
+  --color-neutral-background: #f7f6f5;
+
+  /* Audience badge */
+  --color-badge-background: #fbebf0;
+  --color-badge-text: #6b2440;
 
   /* Fonts */
   --font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.125rem;
+  --font-size-card-title: 1.25rem;
   --font-size-xl: 1.375rem;
   --font-size-title: 2rem;
+
+  --line-height-sm: 1.125rem;
+  --line-height-md: 1.25rem;
+  --line-height-card-title: 1.5rem;
 
   /* Spacing */
   --space-1: 4px;

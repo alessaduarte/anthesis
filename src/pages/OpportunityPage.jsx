@@ -4,7 +4,7 @@ import InfoRow from '../components/InfoRow.jsx'
 import Tags from '../components/Tags.jsx'
 import { AREAS, CAREER_STAGES, OPPORTUNITIES } from '../data/opportunities.js'
 import { getCalendarUrl } from '../utils/calendar.js'
-import { formatDate, formatDeadline, formatEventDate, getToday, isExpired } from '../utils/dates.js'
+import { formatDate, formatEventDate, getDeadlineStatus, getToday, isExpired } from '../utils/dates.js'
 import { getLabels } from '../utils/labels.js'
 import { usePageTitle } from '../utils/usePageTitle.js'
 
@@ -28,7 +28,7 @@ function OpportunityDetails({ opportunity, titleRef }) {
       <Tags category={opportunity.category} badge={opportunity.badge} />
       <h1 ref={titleRef} tabIndex={-1}>{title}</h1>
       <p className="organization">{opportunity.organization}</p>
-      <p className="deadline">{formatDeadline(opportunity, today)}</p>
+      <p className="deadline">{getDeadlineStatus(opportunity, today).text}</p>
       {summary && <p className="summary">{summary}</p>}
 
       <dl className="details">

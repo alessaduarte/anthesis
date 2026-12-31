@@ -47,7 +47,7 @@ export const CATEGORIES = {
 };
 
 export const CAREER_STAGES = {
-  student: 'Estudante ou primeira oportunidade',
+  student: 'Estudante',
   transition: 'Em transição para a área',
   junior: 'Júnior e pleno',
   senior: 'Sênior e liderança',
@@ -79,7 +79,7 @@ export const OPPORTUNITIES = [
     areas: ['technology'],
     category: 'job',
     careerStages: null,
-    badge: 'Vaga afirmativa para mulheres',
+    badge: 'Para mulheres',
     amountLabel: 'Salário'
   },
   {

@@ -8,7 +8,6 @@ export default function HowItWorksPage() {
     <main className="container">
       <div className="text-page">
         <h1 ref={titleRef} tabIndex={-1}>Como funciona</h1>
-        <p>[Texto provisório]</p>
 
         <h2>Como as oportunidades chegam aqui</h2>
         <p>

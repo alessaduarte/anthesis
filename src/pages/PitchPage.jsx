@@ -5,7 +5,7 @@ import { usePageTitle } from '../utils/usePageTitle.js'
 /* Código do vídeo no YouTube: é o que vem depois de "v=" no endereço do vídeo.
    Exemplo: em youtube.com/watch?v=ABC123, cole só ABC123 entre as aspas.
    Enquanto estiver vazio, a página mostra "Vídeo em breve". */
-const YOUTUBE_ID = ''
+const YOUTUBE_ID = 'Iy7dkM-e5r8'
 
 /* As cores ficam em styles/variables.css */
 const COLORS = [

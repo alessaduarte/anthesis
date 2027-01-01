@@ -5,7 +5,7 @@
 Oportunidades para mulheres em STEM: vagas, cursos, pesquisa e eventos reunidos em um só lugar, com os prazos mais próximos primeiro. A navegação é livre, sem cadastro.
  
 - **Site:** https://alessadanubiabarrosf1798253333129.0360113.meusitehostgator.com.br/
-- **Vídeo do pitch:** [LINK DO VÍDEO]
+- **Vídeo do pitch:** https://youtu.be/Iy7dkM-e5r8
 - **Protótipo no Figma:** https://www.figma.com/design/P5Ygb3CkHIvtE60ibzgJbr/Anthesis---Hackathon-Sisters-Build?node-id=3-2
  
 Projeto desenvolvido por Alessa Duarte para a edição Tech for Women do Hackathon Sisters Build, da comunidade Tech Sisters.
